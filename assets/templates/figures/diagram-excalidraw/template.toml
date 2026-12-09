@@ -1,0 +1,27 @@
+schema_version = 1
+id = "diagram-excalidraw"
+name = "Concept diagram"
+category = "figures"
+backend = "Excalidraw"
+description = "An editable arrow with a label and two connected shapes."
+entrypoint = "starter.excalidraw"
+outputs = ["svg","png"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://github.com/excalidraw/excalidraw/blob/v0.18.0/examples/with-script-in-browser/initialData.tsx (labeled arrow example)"
+version = "Excalidraw v0.18.0"
+license = "MIT (see LICENSE)"
+
+[[requirements]]
+command = "Excalidraw"
+
+[[instructions]]
+name = "Export SVG"
+command = "Open starter.excalidraw in Excalidraw and use Export image → SVG → .build/diagram.svg"
+
+[[instructions]]
+name = "Export PNG"
+command = "Open starter.excalidraw in Excalidraw and use Export image → PNG → .build/diagram.png"

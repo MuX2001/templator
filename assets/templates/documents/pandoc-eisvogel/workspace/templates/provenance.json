@@ -1,0 +1,12 @@
+{
+  "eisvogel": {
+    "version": "3.2.0",
+    "source": "https://github.com/Wandmalfarbe/pandoc-latex-template/releases/tag/v3.2.0",
+    "license": "BSD-3-Clause",
+    "sha256": "3a355b2c5db3c2742b780449e3a7e01e79636edeff2d1f03985b13b77f751fa2"
+  },
+  "reference_docx": {
+    "source": "Pandoc 3.6.4 --print-default-data-file reference.docx",
+    "sha256": "3ac610b0112ea1bd558a12dbaa5f6a6f735b1a8fa2ed47acf499ab5bd4625574"
+  }
+}

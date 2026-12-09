@@ -1,0 +1,23 @@
+schema_version = 1
+id = "plotting-matplotlib"
+name = "Line plot"
+category = "figures"
+backend = "Matplotlib"
+description = "An editable sine-wave figure with labeled axes and a native grid."
+entrypoint = "plots/example.py"
+outputs = ["png","pdf","svg"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://github.com/matplotlib/matplotlib/blob/v3.10.0/galleries/examples/lines_bars_and_markers/simple_plot.py"
+version = "Matplotlib v3.10.0 gallery"
+license = "Matplotlib license (see LICENSE)"
+
+[[requirements]]
+command = "python"
+
+[[instructions]]
+name = "Render figure"
+command = "python plots/example.py"

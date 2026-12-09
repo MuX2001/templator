@@ -1,0 +1,5 @@
+from: markdown
+input-files: [document.md]
+standalone: true
+to: markdown
+output-file: .build/document.md

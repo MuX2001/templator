@@ -1,0 +1,3 @@
+# Preserve verified native inputs across checkout platforms.
+assets/templates/**/workspace/** -text
+assets/palettes/**/files/** -text

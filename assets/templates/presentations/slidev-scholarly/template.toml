@@ -1,0 +1,34 @@
+schema_version = 1
+id = "slidev-scholarly"
+name = "Scholarly presentation"
+category = "presentations"
+backend = "Slidev"
+description = "A two-slide academic presentation using the Scholarly theme."
+entrypoint = "slides.md"
+outputs = ["html","pdf","pptx"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://github.com/jxpeng98/slidev-theme-scholarly (README, Quick Start)"
+version = "slidev-theme-scholarly 0.3.5 and Slidev 52.9.1"
+license = "MIT (see LICENSE)"
+
+[[requirements]]
+command = "node"
+
+[[requirements]]
+command = "pnpm"
+
+[[instructions]]
+name = "Build HTML"
+command = "npm run build"
+
+[[instructions]]
+name = "Export PDF"
+command = "npm run export:pdf"
+
+[[instructions]]
+name = "Export PPTX"
+command = "npm run export:pptx"

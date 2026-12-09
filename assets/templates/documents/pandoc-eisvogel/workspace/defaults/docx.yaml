@@ -1,0 +1,6 @@
+from: markdown
+input-files: [document.md]
+standalone: true
+to: docx
+reference-doc: templates/reference.docx
+output-file: .build/document.docx

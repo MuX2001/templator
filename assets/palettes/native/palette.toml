@@ -1,0 +1,8 @@
+schema_version = 1
+id = "native"
+name = "Upstream design"
+source = "Original styles distributed with the selected template. See its provenance."
+version = "As pinned by the template"
+appearance = "Template-defined"
+limitations = "Contrast and print behavior depend on the upstream design."
+license = "See the workspace notices."

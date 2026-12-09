@@ -1,0 +1,174 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "SDLhOSGLR_WDn9SMbx1Wi",
+      "type": "arrow",
+      "x": 100.5,
+      "y": 200,
+      "width": 359,
+      "height": 0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1762189099,
+      "version": 4,
+      "versionNonce": 1466331563,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "RcObWIXABtaK9nP_vCTbC"
+        }
+      ],
+      "updated": 1796788763093,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          359,
+          0
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "Rkhpn22fpo5Pfc8BATdjA",
+        "focus": 0,
+        "gap": 1
+      },
+      "endBinding": {
+        "elementId": "Syd6-e9AKGFHNYo6tfJZj",
+        "focus": 0,
+        "gap": 1
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false
+    },
+    {
+      "id": "RcObWIXABtaK9nP_vCTbC",
+      "type": "text",
+      "x": 243.1396484375,
+      "y": 188.5,
+      "width": 73.720703125,
+      "height": 23,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a1",
+      "roundness": null,
+      "seed": 110739915,
+      "version": 3,
+      "versionNonce": 681641035,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1796788763093,
+      "link": null,
+      "locked": false,
+      "text": "Transfer",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "SDLhOSGLR_WDn9SMbx1Wi",
+      "originalText": "Transfer",
+      "autoResize": true,
+      "lineHeight": 1.15
+    },
+    {
+      "id": "Rkhpn22fpo5Pfc8BATdjA",
+      "type": "rectangle",
+      "x": 0,
+      "y": 150,
+      "width": 100,
+      "height": 100,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a2",
+      "roundness": null,
+      "seed": 288706667,
+      "version": 3,
+      "versionNonce": 1897429477,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "SDLhOSGLR_WDn9SMbx1Wi",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1796788763093,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "Syd6-e9AKGFHNYo6tfJZj",
+      "type": "ellipse",
+      "x": 460,
+      "y": 150,
+      "width": 100,
+      "height": 100,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a3",
+      "roundness": null,
+      "seed": 47988517,
+      "version": 3,
+      "versionNonce": 640697067,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "id": "SDLhOSGLR_WDn9SMbx1Wi",
+          "type": "arrow"
+        }
+      ],
+      "updated": 1796788763093,
+      "link": null,
+      "locked": false
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}

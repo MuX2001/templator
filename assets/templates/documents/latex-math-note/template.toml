@@ -1,0 +1,31 @@
+schema_version = 1
+id = "latex-math-note"
+name = "Mathematical note"
+category = "documents"
+backend = "LaTeX"
+description = "A KOMA-Script article with a table of contents and annotated margins."
+entrypoint = "main.tex"
+outputs = ["pdf"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://ctan.org/pkg/koma-script (examples/scrlayer-notecolumn-example-en.tex, Markus Kohm)"
+version = "KOMA-Script 3.48"
+license = "LPPL-1.3c"
+
+[[requirements]]
+command = "latexmk"
+
+[[requirements]]
+command = "pdflatex"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["scrartcl.cls"]
+expect = "nonempty_stdout"
+
+[[instructions]]
+name = "Build PDF"
+command = "latexmk -pdf -outdir=.build main.tex"

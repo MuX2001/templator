@@ -1,0 +1,31 @@
+schema_version = 1
+id = "beamer-academic"
+name = "Academic conference talk"
+category = "presentations"
+backend = "Beamer"
+description = "An upstream Warsaw-theme conference talk with sections and overlays."
+entrypoint = "main.tex"
+outputs = ["pdf"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://github.com/josephwright/beamer/blob/v3.76/doc/solutions/conference-talks/conference-ornate-20min.en.tex (Till Tantau)"
+version = "Beamer 3.76"
+license = "GPL-2.0 with the additional permission in main.tex"
+
+[[requirements]]
+command = "latexmk"
+
+[[requirements]]
+command = "pdflatex"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["beamer.cls"]
+expect = "nonempty_stdout"
+
+[[instructions]]
+name = "Build PDF"
+command = "latexmk -pdf -outdir=.build main.tex"

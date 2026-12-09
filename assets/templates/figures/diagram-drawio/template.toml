@@ -1,0 +1,31 @@
+schema_version = 1
+id = "diagram-drawio"
+name = "Feature flag diagram"
+category = "figures"
+backend = "Draw.io"
+description = "A native diagram showing feature toggles for three user segments."
+entrypoint = "starter.drawio"
+outputs = ["svg","png","pdf"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/blog/feature-flag-toggle.drawio"
+version = "844e04e13de45dec8e5c57b503b66ef859517bca"
+license = "Apache-2.0 (see LICENSE)"
+
+[[requirements]]
+command = "draw.io"
+
+[[instructions]]
+name = "Export SVG"
+command = "draw.io --export --format svg --output .build/diagram.svg starter.drawio"
+
+[[instructions]]
+name = "Export PNG"
+command = "draw.io --export --format png --output .build/diagram.png starter.drawio"
+
+[[instructions]]
+name = "Export PDF"
+command = "draw.io --export --format pdf --output .build/diagram.pdf starter.drawio"

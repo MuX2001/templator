@@ -1,0 +1,6 @@
+from: markdown
+input-files: [document.md]
+standalone: true
+pdf-engine: xelatex
+template: templates/eisvogel.latex
+output-file: .build/document.pdf

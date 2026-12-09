@@ -1,0 +1,34 @@
+schema_version = 1
+id = "pandoc-eisvogel"
+name = "Eisvogel report"
+category = "documents"
+backend = "Pandoc"
+description = "A styled Markdown report with independent LaTeX and Word resources."
+entrypoint = "document.md"
+outputs = ["pdf","docx","markdown"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://github.com/Wandmalfarbe/pandoc-latex-template/tree/v3.2.0/examples/basic-example and Pandoc 3.6.4 default reference.docx"
+version = "Eisvogel 3.2.0 and Pandoc 3.6.4"
+license = "BSD-3-Clause (Eisvogel) and Pandoc distribution notices in templates/"
+
+[[requirements]]
+command = "pandoc"
+
+[[requirements]]
+command = "xelatex"
+
+[[instructions]]
+name = "Build PDF"
+command = "pandoc --defaults defaults/pdf.yaml"
+
+[[instructions]]
+name = "Build Word document"
+command = "pandoc --defaults defaults/docx.yaml"
+
+[[instructions]]
+name = "Export Markdown"
+command = "pandoc --defaults defaults/markdown.yaml"
