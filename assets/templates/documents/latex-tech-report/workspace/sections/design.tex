@@ -1,0 +1,14 @@
+\addchap{Batch estimator}
+\section*{Requirement}
+The logger accepts three voltage samples per batch and stores their mean in
+millivolts. It rejects incomplete batches so a missing sample cannot bias
+the estimate toward zero.
+\section*{Data path}
+The sampler passes three readings to an accumulator. The recorder divides
+their sum by the sample count and writes one value with the batch timestamp.
+\section*{Verification}
+\begin{tabular}{lll}
+Input (mV) & Expected record & Reason \\ \hline
+8, 10, 12 & 10 mV & Complete batch \\
+8, 10 & No record & Missing sample
+\end{tabular}

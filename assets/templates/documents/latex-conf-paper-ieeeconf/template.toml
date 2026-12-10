@@ -1,0 +1,29 @@
+schema_version = 1
+id = "latex-conf-paper-ieeeconf"
+name = "Robotics and control conference paper"
+category = "documents"
+backend = "LaTeX (PaperCept ieeeconf)"
+description = "US Letter two-column paper using the organizer-supplied class."
+entrypoint = "root.tex"
+outputs = ["pdf"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://ras.papercept.net/conferences/support/tex.php; https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/"
+version = "IEEE ICRA 2027 reference edition; retrieved 2026-12-10; ieeeconf 2016/4/23 V1.6b; IEEEtran BST 1.11"
+license = "Perl Artistic License for unchanged class and both styles; notices in original file headers and SOURCES.md"
+
+[[requirements]]
+command = "latexmk"
+
+[[requirements]]
+command = "pdflatex"
+
+[[requirements]]
+command = "bibtex"
+
+[[instructions]]
+name = "Build PDF"
+command = 'latexmk -pdf "-outdir=.build" root.tex'

@@ -1,0 +1,5 @@
+Okabe–Ito
+Masataka Okabe and Kei Ito, https://jfly.uni-koeln.de/color/
+Color Universal Design (2008), eight-color set
+Published RGB coordinates, attributed to Okabe and Ito.
+Use labels and distinct markers for monochrome printing. Pale lines lose contrast on white.

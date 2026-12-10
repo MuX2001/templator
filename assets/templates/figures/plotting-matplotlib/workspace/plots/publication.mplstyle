@@ -1,0 +1,9 @@
+# Matplotlib's native default color cycle and DejaVu Sans font.
+figure.figsize: 3.5, 2.4
+font.family: DejaVu Sans
+font.size: 9
+lines.linewidth: 1.4
+axes.spines.top: False
+axes.spines.right: False
+savefig.dpi: 300
+pdf.fonttype: 42

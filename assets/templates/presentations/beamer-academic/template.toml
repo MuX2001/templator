@@ -3,7 +3,7 @@ id = "beamer-academic"
 name = "Academic conference talk"
 category = "presentations"
 backend = "Beamer"
-description = "An upstream Warsaw-theme conference talk with sections and overlays."
+description = "A Warsaw-theme math talk with a worked model and three result overlays."
 entrypoint = "main.tex"
 outputs = ["pdf"]
 palettes = ["native"]
@@ -26,6 +26,11 @@ command = "kpsewhich"
 args = ["beamer.cls"]
 expect = "nonempty_stdout"
 
+[[requirements]]
+command = "kpsewhich"
+args = ["lmodern.sty"]
+expect = "nonempty_stdout"
+
 [[instructions]]
 name = "Build PDF"
-command = "latexmk -pdf -outdir=.build main.tex"
+command = 'latexmk -pdf "-outdir=.build" main.tex'

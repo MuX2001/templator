@@ -1,0 +1,59 @@
+\section{Measurement}
+A logger can store one value for a batch of readings. We use the arithmetic
+mean to minimize the sum of squared residuals, a standard least-squares
+criterion~\cite{strang}. For three readings $x_i$ and a stored estimate $c$,
+the average loss is
+\begin{equation}
+  L(c)=\frac{1}{3}\sum_{i=1}^{3}(x_i-c)^2 .
+  \label{eq:loss}
+\end{equation}
+
+\section{Comparison}
+The readings are 8, 10, and 12 mV. Figure~\ref{fig:readings} shows their
+positions on a common scale. The middle reading coincides with the mean.
+\begin{figure}[!b]
+  \centering
+  \setlength{\unitlength}{1mm}
+  \begin{picture}(52,12)
+    \put(4,6){\vector(1,0){45}}
+    \put(8,6){\circle*{1.5}}\put(8,1){\makebox(0,2){8}}
+    \put(24,6){\circle*{1.5}}\put(24,1){\makebox(0,2){10}}
+    \put(40,6){\circle*{1.5}}\put(40,1){\makebox(0,2){12}}
+  \end{picture}
+  \caption{Voltage readings on a linear scale (mV).}
+  \label{fig:readings}
+\end{figure}
+Substituting either estimate into equation~\ref{eq:loss} gives
+Table~\ref{tab:loss}. A shift of one millivolt adds one square millivolt
+to the average loss.
+\begin{table}[!b]
+  \caption{Loss for two stored estimates}
+  \label{tab:loss}
+  \centering
+  \begin{tabular}{cc}
+    \hline
+    Estimate (mV) & Loss (mV$^2$) \\ \hline
+    10 & $8/3$ \\
+    11 & $11/3$ \\ \hline
+  \end{tabular}
+\end{table}
+
+\section{Effect of a shifted estimate}
+Write the stored value as $c=\bar{x}+d$, where $\bar{x}$ is the sample
+mean. Expanding each square in equation~\ref{eq:loss} gives a cross
+term proportional to $\sum_i(x_i-\bar{x})$. This sum is zero by
+construction. The remaining terms separate into two contributions:
+\begin{equation}
+  L(\bar{x}+d)=L(\bar{x})+d^2 .
+\end{equation}
+The first term depends only on scatter within the batch. The second
+depends only on the offset introduced by the recorder. Equal positive
+and negative offsets therefore produce the same increase in squared
+loss, even if the original readings are distributed asymmetrically.
+
+\section{Implication for a logger}
+To test an implementation, replay the three readings in reverse order.
+The estimate and the reported loss should be unchanged. Next, add one
+millivolt to every input. The estimate should increase by one millivolt,
+while the loss at that estimate stays fixed. These checks distinguish
+an error in accumulation from an error in the final unit conversion.

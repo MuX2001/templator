@@ -1,0 +1,31 @@
+schema_version = 1
+id = "beamer-minimal"
+name = "Minimal Beamer talk"
+category = "presentations"
+backend = "LaTeX Beamer"
+description = "A default-theme research talk with a model, experiment, and result."
+entrypoint = "main.tex"
+outputs = ["pdf"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://ctan.org/pkg/beamer (default theme); original measurement example"
+version = "Beamer 3.76; template 1"
+license = "Original example CC0-1.0; installed Beamer class GPL/LPPL"
+
+[[requirements]]
+command = "latexmk"
+
+[[requirements]]
+command = "pdflatex"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["beamer.cls"]
+expect = "nonempty_stdout"
+
+[[instructions]]
+name = "Build PDF"
+command = 'latexmk -pdf "-outdir=.build" main.tex'

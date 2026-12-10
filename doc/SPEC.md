@@ -280,7 +280,7 @@ An illustrative manifest:
 
     [[instructions]]
     name = "Build PDF"
-    command = "latexmk -pdf -outdir=.build main.tex"
+    command = 'latexmk -pdf "-outdir=.build" main.tex'
 
 The manifest must remain declarative.
 
@@ -592,8 +592,8 @@ Examples:
 | Slidev HTML | `slidev build --out .build/html` |
 | Slidev PDF | `slidev export --format pdf --output .build/slides.pdf` |
 | Slidev PPTX | `slidev export --format pptx --output .build/slides.pptx` |
-| LaTeX PDF | `latexmk -pdf -outdir=.build main.tex` |
-| XeLaTeX PDF | `latexmk -xelatex -outdir=.build main.tex` |
+| LaTeX PDF | `latexmk -pdf "-outdir=.build" main.tex` |
+| XeLaTeX PDF | `latexmk -xelatex "-outdir=.build" main.tex` |
 | Pandoc PDF | `pandoc --defaults defaults/pdf.yaml` |
 | Pandoc DOCX | `pandoc --defaults defaults/docx.yaml` |
 | Python plots | `python plots/example.py` |
@@ -701,6 +701,8 @@ Do not generate AGENTS.md files, agent hierarchies, mandatory skills, instructio
 Keep dependencies limited to functionality directly required by the application.
 
 ### 13.2 Repository Structure
+
+The layout below is the proposed structure. For the current packages, test files, and documentation, see the [development guide](README.md).
 
     templator/
       go.mod

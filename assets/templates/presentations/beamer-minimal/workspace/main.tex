@@ -1,0 +1,25 @@
+\documentclass{beamer}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\title{How many readings should we keep?}
+\author{Measurement Laboratory}
+\date{Research seminar}
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+\begin{frame}{One record per batch}
+  \begin{itemize}
+    \item The logger samples 8, 10, and 12 mV.
+    \item Memory allows one value per batch.
+    \item Choose the value that minimizes squared error.
+  \end{itemize}
+\end{frame}
+\begin{frame}{The mean preserves the center}
+  With $\bar{x}=10$ mV and offset $d$, the loss is
+  \[
+    L(\bar{x}+d) = \frac{8}{3}+d^2 .
+  \]
+  An offset of one millivolt adds one square millivolt of error.
+\end{frame}
+\end{document}

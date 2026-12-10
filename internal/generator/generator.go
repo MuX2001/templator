@@ -114,14 +114,15 @@ func plan(t catalog.Template, p catalog.Palette) ([]entry, error) {
 	return out, nil
 }
 
-func Generate(t catalog.Template, p catalog.Palette, dest string) (err error) {
-	entries, err := plan(t, p)
-	if err != nil {
-		return err
+// destination finds the existing directory from which Generate can safely
+// create the remaining components. It performs no writes.
+func destination(dest string) (string, string, []string, error) {
+	if strings.TrimSpace(dest) == "" {
+		return "", "", nil, fmt.Errorf("empty destination path")
 	}
 	abs, err := filepath.Abs(dest)
 	if err != nil {
-		return err
+		return "", "", nil, err
 	}
 	// Anchor all operations in an existing directory. Track newly created
 	// destination parents too, so an unsuccessful run can undo its own writes.
@@ -131,15 +132,44 @@ func Generate(t catalog.Template, p catalog.Palette, dest string) (err error) {
 		info, err := os.Lstat(anchor)
 		if err == nil {
 			if !info.IsDir() {
-				return fmt.Errorf("expected destination directory at %s", anchor)
+				return "", "", nil, fmt.Errorf("expected destination directory at %s", anchor)
 			}
 			break
 		}
 		if !errors.Is(err, fs.ErrNotExist) || filepath.Dir(anchor) == anchor {
-			return err
+			return "", "", nil, err
 		}
 		missing = append(missing, anchor)
 		anchor = filepath.Dir(anchor)
+	}
+	return abs, anchor, missing, nil
+}
+
+func ResolveDestination(dest string) (string, error) {
+	abs, anchor, missing, err := destination(dest)
+	if err != nil {
+		return "", err
+	}
+	if len(missing) != 0 {
+		if err := canCreateSubdirectory(anchor); err != nil {
+			return "", fmt.Errorf("cannot create a directory under %s: %w", anchor, err)
+		}
+	}
+	root, err := os.OpenRoot(anchor)
+	if err != nil {
+		return "", err
+	}
+	return abs, root.Close()
+}
+
+func Generate(t catalog.Template, p catalog.Palette, dest string) (err error) {
+	entries, err := plan(t, p)
+	if err != nil {
+		return err
+	}
+	_, anchor, missing, err := destination(dest)
+	if err != nil {
+		return err
 	}
 	root, err := os.OpenRoot(anchor)
 	if err != nil {

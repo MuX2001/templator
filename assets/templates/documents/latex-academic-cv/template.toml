@@ -1,0 +1,31 @@
+schema_version = 1
+id = "latex-academic-cv"
+name = "Academic curriculum vitae"
+category = "documents"
+backend = "LaTeX"
+description = "A compact academic CV with education, research, teaching, and publications."
+entrypoint = "main.tex"
+outputs = ["pdf"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "Original CV using KOMA-Script scrartcl, https://ctan.org/pkg/koma-script"
+version = "Template 1, KOMA-Script 3.48"
+license = "Original example CC0-1.0; system class LPPL"
+
+[[requirements]]
+command = "latexmk"
+
+[[requirements]]
+command = "pdflatex"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["scrartcl.cls"]
+expect = "nonempty_stdout"
+
+[[instructions]]
+name = "Build PDF"
+command = 'latexmk -pdf "-outdir=.build" main.tex'

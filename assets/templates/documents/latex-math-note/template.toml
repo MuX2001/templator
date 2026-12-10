@@ -3,7 +3,7 @@ id = "latex-math-note"
 name = "Mathematical note"
 category = "documents"
 backend = "LaTeX"
-description = "A KOMA-Script article with a table of contents and annotated margins."
+description = "A worked theorem, proof, and aligned derivation in a KOMA-Script note."
 entrypoint = "main.tex"
 outputs = ["pdf"]
 palettes = ["native"]
@@ -26,6 +26,21 @@ command = "kpsewhich"
 args = ["scrartcl.cls"]
 expect = "nonempty_stdout"
 
+[[requirements]]
+command = "kpsewhich"
+args = ["amsmath.sty"]
+expect = "nonempty_stdout"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["amsthm.sty"]
+expect = "nonempty_stdout"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["lmodern.sty"]
+expect = "nonempty_stdout"
+
 [[instructions]]
 name = "Build PDF"
-command = "latexmk -pdf -outdir=.build main.tex"
+command = 'latexmk -pdf "-outdir=.build" main.tex'

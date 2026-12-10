@@ -1,0 +1,31 @@
+{
+  "name": "technical-presentation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "slidev slides.md --port 3030",
+    "build": "slidev build slides.md --out .build/html",
+    "export:pdf": "slidev export slides.md --output .build/slides.pdf",
+    "export:pptx": "slidev export slides.md --format pptx --output .build/slides.pptx"
+  },
+  "devDependencies": {
+    "@slidev/cli": "52.9.1",
+    "slidev-theme-scholarly": "0.3.5",
+    "playwright-chromium": "1.56.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "@slidev/client": "52.9.1",
+      "@slidev/types": "52.9.1",
+      "shiki-magic-move": "1.2.0"
+    },
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

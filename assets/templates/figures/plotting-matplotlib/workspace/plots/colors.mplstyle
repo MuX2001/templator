@@ -1,0 +1,4 @@
+# Categorical series colors. An empty override keeps Matplotlib defaults.
+<% if ne .PaletteID "native" -%>
+axes.prop_cycle: cycler('color', [<% range $i, $color := .Tokens.categorical %><% if $i %>, <% end %>'<% slice $color 1 %>'<% end %>])
+<% end -%>

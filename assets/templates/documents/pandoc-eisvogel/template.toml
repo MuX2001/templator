@@ -17,9 +17,12 @@ license = "BSD-3-Clause (Eisvogel) and Pandoc distribution notices in templates/
 
 [[requirements]]
 command = "pandoc"
+args = ["--version"]
+expect = "version"
 
 [[requirements]]
 command = "xelatex"
+outputs = ["pdf"]
 
 [[instructions]]
 name = "Build PDF"

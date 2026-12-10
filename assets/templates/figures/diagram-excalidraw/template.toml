@@ -3,7 +3,7 @@ id = "diagram-excalidraw"
 name = "Concept diagram"
 category = "figures"
 backend = "Excalidraw"
-description = "An editable arrow with a label and two connected shapes."
+description = "A bound-arrow scene showing how three measurements reduce to their mean."
 entrypoint = "starter.excalidraw"
 outputs = ["svg","png"]
 palettes = ["native"]
@@ -16,7 +16,8 @@ version = "Excalidraw v0.18.0"
 license = "MIT (see LICENSE)"
 
 [[requirements]]
-command = "Excalidraw"
+name = "Excalidraw editor"
+manual = "The editor has no reliable local availability check."
 
 [[instructions]]
 name = "Export SVG"

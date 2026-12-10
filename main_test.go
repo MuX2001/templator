@@ -2,11 +2,14 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"fmt"
 	"io"
 	"io/fs"
 	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -224,12 +227,11 @@ func TestPreflightLeavesDestinationUntouched(t *testing.T) {
 
 func TestEmbeddedCatalogAndCLI(t *testing.T) {
 	t.Setenv("PATH", "")
-	ids := []string{"latex-math-note", "beamer-academic", "slidev-scholarly", "plotting-matplotlib", "diagram-drawio", "diagram-excalidraw", "pandoc-eisvogel"}
 	c, err := catalog.Load(assets.Files)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, id := range ids {
+	for id := range c.Templates {
 		t.Run(id, func(t *testing.T) {
 			dst := t.TempDir()
 			if err := os.WriteFile(filepath.Join(dst, "unrelated"), []byte("keep"), 0644); err != nil {
@@ -243,12 +245,17 @@ func TestEmbeddedCatalogAndCLI(t *testing.T) {
 			if !strings.Contains(summary.String(), tpl.Entrypoint) {
 				t.Fatal("summary omits entrypoint")
 			}
+			got := snapshot(t, dst)
 			for _, i := range tpl.Instructions {
 				if !strings.Contains(summary.String(), i.Command) {
 					t.Fatal("summary omits native instructions")
 				}
+				if strings.HasPrefix(i.Command, "latexmk ") {
+					if !strings.Contains(i.Command, `"-outdir=.build"`) || !strings.Contains(got["README.md"], i.Command) {
+						t.Errorf("CLI and README must include the PowerShell-safe build command: %s", i.Command)
+					}
+				}
 			}
-			got := snapshot(t, dst)
 			if got["unrelated"] != "keep" {
 				t.Fatal("modified unrelated file")
 			}
@@ -257,7 +264,7 @@ func TestEmbeddedCatalogAndCLI(t *testing.T) {
 					return err
 				}
 				b, err := fs.ReadFile(tpl.Workspace, name)
-				if data, ok := got[name]; !ok || data != string(b) {
+				if data, ok := got[name]; !ok || (!slices.Contains(tpl.RenderFiles, name) && data != string(b)) {
 					t.Errorf("changed or missing %s", name)
 				}
 				return err
@@ -277,6 +284,37 @@ func TestEmbeddedCatalogAndCLI(t *testing.T) {
 	} {
 		if err := run(args, io.Discard); err == nil {
 			t.Errorf("accepted %q", args)
+		}
+	}
+}
+
+func TestPaperCeptKitBytes(t *testing.T) {
+	t.Setenv("PATH", "")
+	c, err := catalog.Load(assets.Files)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{"latex-conf-paper", "latex-journal-paper", "latex-conf-paper-ieeeconf"} {
+		if !slices.Equal(c.Templates[id].Palettes, []string{"native"}) {
+			t.Errorf("%s must preserve the fixed native design", id)
+		}
+	}
+	dst := t.TempDir()
+	if err := run([]string{"new", "--template", "latex-conf-paper-ieeeconf", "--palette", "native", "--dir", dst}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	// SHA-256 of the three original members of the PaperCept archives.
+	for name, want := range map[string]string{
+		"ieeeconf.cls":  "4befef671c2a996889d325f5170d3387bf42aac9a37dcaa93724ad49816e4ec2",
+		"IEEEtran.bst":  "b11af8e5096681f1eccdce6c72c047dc056ddeef52dff340213104019bcf3409",
+		"IEEEtranS.bst": "9d07292aa63b37d5ea4e6da13b91d69cde02b85df5a324d2908ac0d98f50808e",
+	} {
+		data, err := os.ReadFile(filepath.Join(dst, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := fmt.Sprintf("%x", sha256.Sum256(data)); got != want {
+			t.Errorf("%s: got SHA-256 %s, want %s", name, got, want)
 		}
 	}
 }

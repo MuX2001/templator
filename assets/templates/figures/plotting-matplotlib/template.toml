@@ -3,12 +3,12 @@ id = "plotting-matplotlib"
 name = "Line plot"
 category = "figures"
 backend = "Matplotlib"
-description = "An editable sine-wave figure with labeled axes and a native grid."
+description = "A single-column loss curve with a sample mean and native publication style."
 entrypoint = "plots/example.py"
 outputs = ["png","pdf","svg"]
-palettes = ["native"]
+palettes = ["native", "okabe-ito", "paul-tol", "tableau-10"]
 default_palette = "native"
-render_files = []
+render_files = ["plots/colors.mplstyle"]
 
 [provenance]
 source = "https://github.com/matplotlib/matplotlib/blob/v3.10.0/galleries/examples/lines_bars_and_markers/simple_plot.py"
@@ -17,6 +17,16 @@ license = "Matplotlib license (see LICENSE)"
 
 [[requirements]]
 command = "python"
+
+[[requirements]]
+name = "NumPy"
+command = "python"
+python_package = "numpy"
+
+[[requirements]]
+name = "Matplotlib"
+command = "python"
+python_package = "matplotlib"
 
 [[instructions]]
 name = "Render figure"

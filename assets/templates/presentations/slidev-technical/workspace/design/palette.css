@@ -1,0 +1,12 @@
+/* The native palette inherits Scholarly's colors. */
+<% if ne .PaletteID "native" -%>
+.slidev-layout.paper {
+  background: <% .Tokens.background %>;
+  color: <% .Tokens.text %>;
+  --slidev-theme-primary: <% .Tokens.primary %>;
+  --paper-surface: <% .Tokens.surface %>;
+  --paper-accent: <% .Tokens.accent %>;
+  --paper-rule: <% .Tokens.border %>;
+}
+.slidev-layout.paper h1 { color: <% .Tokens.primary %>; }
+<% end -%>

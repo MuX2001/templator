@@ -1,0 +1,60 @@
+schema_version = 1
+id = "figures-studio"
+name = "Scientific figure studio"
+category = "figures"
+backend = "Matplotlib, Draw.io, Excalidraw"
+description = "A plot and two editable diagrams with independent native exports."
+entrypoint = "plots/example.py"
+outputs = ["png", "pdf", "svg"]
+palettes = ["native", "okabe-ito", "paul-tol", "tableau-10"]
+default_palette = "native"
+render_files = ["plots/colors.mplstyle"]
+
+[provenance]
+source = "Matplotlib gallery simple_plot.py v3.10.0; https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/blog/feature-flag-toggle.drawio; https://github.com/excalidraw/excalidraw/blob/v0.18.0/examples/with-script-in-browser/initialData.tsx (labeled arrow example)"
+version = "Matplotlib 3.10.0, Draw.io 844e04e, Excalidraw 0.18.0"
+license = "Matplotlib, Apache-2.0, MIT; see licenses/"
+
+[[requirements]]
+command = "python"
+
+[[requirements]]
+name = "NumPy"
+command = "python"
+python_package = "numpy"
+
+[[requirements]]
+name = "Matplotlib"
+command = "python"
+python_package = "matplotlib"
+
+[[requirements]]
+command = "draw.io"
+
+[[requirements]]
+name = "Excalidraw editor"
+manual = "The editor has no reliable local availability check."
+
+[[instructions]]
+name = "Render plot"
+command = "python plots/example.py"
+
+[[instructions]]
+name = "Export SVG (drawio)"
+command = "draw.io --export --format svg --output .build/rollout.svg diagrams/rollout.drawio"
+
+[[instructions]]
+name = "Export PNG (drawio)"
+command = "draw.io --export --format png --output .build/rollout.png diagrams/rollout.drawio"
+
+[[instructions]]
+name = "Export PDF (drawio)"
+command = "draw.io --export --format pdf --output .build/rollout.pdf diagrams/rollout.drawio"
+
+[[instructions]]
+name = "Export SVG (excalidraw)"
+command = "Open diagrams/mean.excalidraw in Excalidraw and use Export image → SVG → .build/mean.svg"
+
+[[instructions]]
+name = "Export PNG (excalidraw)"
+command = "Open diagrams/mean.excalidraw in Excalidraw and use Export image → PNG → .build/mean.png"

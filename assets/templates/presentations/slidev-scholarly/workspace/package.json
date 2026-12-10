@@ -11,7 +11,8 @@
     "dev": "slidev slides.md --port 3030",
     "build": "slidev build slides.md --out .build/html",
     "export:pdf": "slidev export slides.md --output .build/slides.pdf",
-    "export:pptx": "slidev export slides.md --format pptx --output .build/slides.pptx"
+    "export:pptx": "slidev export slides.md --format pptx --output .build/slides.pptx",
+    "inspect:overflow": "node inspect-overflow.mjs"
   },
   "devDependencies": {
     "@slidev/cli": "52.9.1",
@@ -29,4 +30,3 @@
     ]
   }
 }
-

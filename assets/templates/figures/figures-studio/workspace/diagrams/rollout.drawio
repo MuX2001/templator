@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="rollout" name="Feature rollout">
+    <mxGraphModel page="1" pageWidth="827" pageHeight="584" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="request" value="Incoming request" style="rounded=1;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="170" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="eligible" value="Beta tester?" style="rhombus;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="275" y="95" width="170" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="beta" value="Preview interface" style="rounded=1;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="550" y="120" width="170" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="standard" value="Standard interface" style="rounded=1;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="275" y="295" width="170" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="dispatch" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" edge="1" source="request" target="eligible" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="enabled" value="Yes" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;fontSize=15;" edge="1" source="eligible" target="beta" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-14" as="offset"/></mxGeometry>
+        </mxCell>
+        <mxCell id="fallback" value="No" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;fontSize=15;" edge="1" source="eligible" target="standard" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="16" as="offset"/></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

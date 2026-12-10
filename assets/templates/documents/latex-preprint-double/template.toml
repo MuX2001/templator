@@ -1,0 +1,39 @@
+schema_version = 1
+id = "latex-preprint-double"
+name = "Two-column research preprint"
+category = "documents"
+backend = "LaTeX"
+description = "A research preprint with a worked estimation example and bibliography."
+entrypoint = "main.tex"
+outputs = ["pdf"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "Original measurement example using the LaTeX Project article class, https://ctan.org/pkg/classes"
+version = "Template 1, LaTeX standard classes"
+license = "Original example CC0-1.0; system class LPPL"
+
+[[requirements]]
+command = "latexmk"
+
+[[requirements]]
+command = "pdflatex"
+
+[[requirements]]
+command = "bibtex"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["article.cls"]
+expect = "nonempty_stdout"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["plain.bst"]
+expect = "nonempty_stdout"
+
+[[instructions]]
+name = "Build PDF"
+command = 'latexmk -pdf "-outdir=.build" main.tex'

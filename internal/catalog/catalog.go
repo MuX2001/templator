@@ -16,10 +16,31 @@ import (
 )
 
 type Requirement struct {
-	Command string
-	Args    []string
-	Expect  string
+	Name          string
+	Command       string
+	Args          []string
+	Expect        string
+	InstallDir    string `toml:"install_dir"`
+	LocalPath     string `toml:"local_path"`
+	Manual        string
+	PythonPackage string `toml:"python_package"`
+	Outputs       []string
 }
+
+func (r Requirement) Label() string {
+	name := r.Name
+	if name == "" {
+		name = r.Command
+		if r.Expect == "nonempty_stdout" {
+			name += " " + strings.Join(r.Args, " ")
+		}
+	}
+	if len(r.Outputs) != 0 {
+		name += " (" + strings.Join(r.Outputs, ", ") + ")"
+	}
+	return name
+}
+
 type Instruction struct{ Name, Command string }
 type Provenance struct{ Source, Version, License string }
 
@@ -262,8 +283,30 @@ func (c *Catalog) validate(t Template) error {
 		}
 	}
 	for _, r := range t.Requirements {
-		if r.Command == "" {
-			return fmt.Errorf("missing required command")
+		for _, output := range r.Outputs {
+			if !slices.Contains(t.Outputs, output) {
+				return fmt.Errorf("unknown requirement output %q", output)
+			}
+		}
+		switch {
+		case r.PythonPackage != "":
+			if (r.Command != "python" && r.Command != "python3") || !identifier.MatchString(r.PythonPackage) || r.Name == "" ||
+				r.Manual != "" || r.LocalPath != "" || r.InstallDir != "" || len(r.Args) != 0 || r.Expect != "" {
+				return fmt.Errorf("invalid Python package requirement")
+			}
+		case r.Manual != "":
+			if r.Name == "" || r.Command != "" || r.InstallDir != "" || r.LocalPath != "" || len(r.Args) != 0 || r.Expect != "" {
+				return fmt.Errorf("invalid manual requirement")
+			}
+		case r.LocalPath != "" || r.InstallDir != "":
+			if r.Name == "" || !ValidPath(r.InstallDir) || !ValidPath(r.LocalPath) || r.Command != "" || len(r.Args) != 0 || r.Expect != "" {
+				return fmt.Errorf("invalid project-local requirement")
+			}
+		default:
+			if strings.TrimSpace(r.Command) == "" || (len(r.Args) == 0) != (r.Expect == "") ||
+				(r.Expect != "" && r.Expect != "nonempty_stdout" && r.Expect != "version") {
+				return fmt.Errorf("invalid command requirement %q", r.Command)
+			}
 		}
 	}
 	for _, name := range append(slices.Clone(t.RenderFiles), t.Entrypoint) {

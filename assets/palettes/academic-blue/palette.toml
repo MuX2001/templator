@@ -1,0 +1,21 @@
+# Applicable workflows: Slidev and Pandoc
+schema_version = 1
+id = "academic-blue"
+name = "Academic blue"
+source = "IBM Design Language, https://www.ibm.com/design/language/color/"
+version = "IBM Design Language, blue and gray grades, retrieved 2026-12-10"
+license = "Apache-2.0; semantic assignments by Templator. See accompanying notice."
+appearance = "light"
+limitations = "Keep direct labels and heading hierarchy when printing in grayscale."
+
+[tokens]
+background = "#FFFFFF"
+surface = "#EDF5FF"
+text = "#161616"
+muted = "#525252"
+primary = "#0043CE"
+accent = "#002D9C"
+border = "#C6C6C6"
+
+[assets]
+"files/source.txt" = "design/academic-blue-source.txt"

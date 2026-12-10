@@ -1,0 +1,39 @@
+schema_version = 1
+id = "latex-journal-paper"
+name = "IEEE journal paper"
+category = "documents"
+backend = "LaTeX"
+description = "A two-column IEEE journal paper with an editable measurement example."
+entrypoint = "main.tex"
+outputs = ["pdf"]
+palettes = ["native"]
+default_palette = "native"
+render_files = []
+
+[provenance]
+source = "https://ctan.org/pkg/ieeetran (bare_jrnl.tex by Michael Shell)"
+version = "IEEEtran 1.8b, skeleton V1.4b (2015-08-26), SHA-256 7a5e5dfdb7c17d6dcc827d1a985245b873e7e903d9d66882392c47bee4be47ed"
+license = "LPPL-1.3, upstream notice retained in main.tex"
+
+[[requirements]]
+command = "latexmk"
+
+[[requirements]]
+command = "pdflatex"
+
+[[requirements]]
+command = "bibtex"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["IEEEtran.cls"]
+expect = "nonempty_stdout"
+
+[[requirements]]
+command = "kpsewhich"
+args = ["IEEEtran.bst"]
+expect = "nonempty_stdout"
+
+[[instructions]]
+name = "Build PDF"
+command = 'latexmk -pdf "-outdir=.build" main.tex'

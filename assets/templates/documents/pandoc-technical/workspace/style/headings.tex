@@ -1,0 +1,6 @@
+% The native selection keeps Pandoc's standard LaTeX headings.
+<% if ne .PaletteID "native" -%>
+\usepackage{xcolor,sectsty}
+\definecolor{HeadingInk}{HTML}{<% slice .Tokens.primary 1 %>}
+\allsectionsfont{\color{HeadingInk}}
+<% end -%>

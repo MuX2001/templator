@@ -1,0 +1,21 @@
+# Applicable workflows: Slidev
+schema_version = 1
+id = "nord-dark"
+name = "Nord dark"
+source = "Copyright (C) 2016 Arctic Ice Studio, https://github.com/nordtheme/nord/blob/v0.2.0/src/sass/nord.scss"
+version = "Nord v0.2.0"
+license = "Apache-2.0; semantic assignments by Templator. See accompanying notice."
+appearance = "dark"
+limitations = "Dark background increases ink coverage."
+
+[tokens]
+background = "#2E3440"
+surface = "#3B4252"
+text = "#ECEFF4"
+muted = "#D8DEE9"
+primary = "#88C0D0"
+accent = "#A3BE8C"
+border = "#4C566A"
+
+[assets]
+"files/source.txt" = "design/nord-dark-source.txt"

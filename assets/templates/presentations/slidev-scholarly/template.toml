@@ -3,12 +3,12 @@ id = "slidev-scholarly"
 name = "Scholarly presentation"
 category = "presentations"
 backend = "Slidev"
-description = "A two-slide academic presentation using the Scholarly theme."
+description = "A measurement seminar demonstrating twenty reusable layouts."
 entrypoint = "slides.md"
-outputs = ["html","pdf","pptx"]
-palettes = ["native"]
+outputs = ["html", "pdf", "pptx"]
+palettes = ["native", "academic-blue", "academic-neutral"]
 default_palette = "native"
-render_files = []
+render_files = ["design/palette.css"]
 
 [provenance]
 source = "https://github.com/jxpeng98/slidev-theme-scholarly (README, Quick Start)"
@@ -17,9 +17,37 @@ license = "MIT (see LICENSE)"
 
 [[requirements]]
 command = "node"
+name = "Node.js (^20.19.0 or >=22.12.0)"
+args = ["--version"]
+expect = "version"
 
 [[requirements]]
 command = "pnpm"
+name = "pnpm (project pins 9.15.9)"
+
+[[requirements]]
+command = "npm"
+
+[[requirements]]
+name = "@slidev/cli"
+install_dir = "node_modules"
+local_path = "@slidev/cli/package.json"
+
+[[requirements]]
+name = "slidev-theme-scholarly"
+install_dir = "node_modules"
+local_path = "slidev-theme-scholarly/package.json"
+
+[[requirements]]
+name = "playwright-chromium"
+install_dir = "node_modules"
+local_path = "playwright-chromium/package.json"
+outputs = ["pdf", "pptx"]
+
+[[requirements]]
+name = "Playwright Chromium browser"
+manual = "Browser installation depends on the user's Playwright cache."
+outputs = ["pdf", "pptx"]
 
 [[instructions]]
 name = "Build HTML"

@@ -1,0 +1,15 @@
+# Applicable workflows: Matplotlib
+schema_version = 1
+id = "okabe-ito"
+name = "Okabe–Ito"
+source = "Masataka Okabe and Kei Ito, https://jfly.uni-koeln.de/color/"
+version = "Color Universal Design (2008), eight-color set"
+license = "Published RGB coordinates, attributed to Okabe and Ito."
+appearance = "light"
+limitations = "Use labels and distinct markers for monochrome printing. Pale lines lose contrast on white."
+
+[tokens]
+categorical = ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#56B4E9", "#CC79A7", "#F0E442", "#000000"]
+
+[assets]
+"files/source.txt" = "design/okabe-ito-source.txt"

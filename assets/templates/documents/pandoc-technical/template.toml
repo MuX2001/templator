@@ -1,0 +1,43 @@
+schema_version = 1
+id = "pandoc-technical"
+name = "Technical design note"
+category = "documents"
+backend = "Pandoc"
+description = "Engineering report with an equation, figure, and comparison table."
+entrypoint = "document.md"
+outputs = ["pdf", "docx", "markdown"]
+palettes = ["native", "academic-blue", "academic-neutral"]
+default_palette = "native"
+render_files = ["defaults/docx.yaml", "style/headings.tex"]
+
+[provenance]
+source = "Original text and Pandoc native defaults, https://github.com/jgm/pandoc/tree/3.6.4/data"
+version = "Pandoc 3.6.4; starter 1"
+license = "Original example CC0-1.0; Pandoc notices under templates/"
+
+[[requirements]]
+command = "pandoc"
+args = ["--version"]
+expect = "version"
+
+[[requirements]]
+command = "xelatex"
+outputs = ["pdf"]
+
+[[requirements]]
+command = "kpsewhich"
+args = ["sectsty.sty"]
+expect = "nonempty_stdout"
+outputs = ["pdf"]
+
+[[instructions]]
+name = "Build pdf"
+command = "pandoc --defaults defaults/pdf.yaml"
+
+[[instructions]]
+name = "Build docx"
+command = "pandoc --defaults defaults/docx.yaml"
+
+[[instructions]]
+name = "Build markdown"
+command = "pandoc --defaults defaults/markdown.yaml"

@@ -1,106 +1,45 @@
-% ======================================================================
-% scrlayer-notecolumn-example-en.tex
-% Copyright (c) Markus Kohm, 2018-2024
-%
-% This file is part of the LaTeX2e KOMA-Script bundle.
-%
-% This work may be distributed and/or modified under the conditions of
-% the LaTeX Project Public License, version 1.3c of the license.
-% The latest version of this license is in
-%   http://www.latex-project.org/lppl.txt
-% and version 1.3c or later is part of all distributions of LaTeX 
-% version 2005/12/01 or later and of this work.
-%
-% This work has the LPPL maintenance status "author-maintained".
-%
-% The Current Maintainer and author of this work is Markus Kohm.
-%
-% This work consists of all files listed in MANIFEST.md.
-% ======================================================================
-%
-% Example file for the chapter about scrlayer-notecolumn 
-% of the KOMA-Script guide
-% Maintained by Markus Kohm
-%
-% ============================================================================
-\documentclass{scrartcl}
+% Adapted from the KOMA-Script example scrlayer-notecolumn-example-en.tex,
+% Copyright (c) Markus Kohm, 2018-2024. See lppl.txt.
+% This derivative replaces the margin-note demonstration with a mathematical note.
+\documentclass[11pt]{scrartcl}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{xcolor}
+\usepackage{amsmath,amsthm}
+\newtheorem{theorem}{Theorem}
 
-\usepackage{contract}
-\setkomafont{contract.Clause}{\bfseries}
-\setkeys{contract}{preskip=-\dp\strutbox}
-
-\usepackage{scrlayer-scrpage}
-\usepackage{scrlayer-notecolumn}
-
-\newlength{\paragraphscolwidth}
-\AfterCalculatingTypearea{%
-  \setlength{\paragraphscolwidth}{.333\textwidth}%
-  \addtolength{\paragraphscolwidth}{-\marginparsep}%
-}
-\recalctypearea
-\DeclareNewNoteColumn[%
-  position=\oddsidemargin+1in
-           +.667\textwidth
-           +\marginparsep,
-  width=\paragraphscolwidth,
-  font=\raggedright\footnotesize
-       \color{blue}
-]{paragraphs}
+\title{The cost of shifting a mean}
+\author{Research notes}
+\date{}
 
 \begin{document}
-
-\title{Commentary on the SCRACH}
-\author{Professor R. O. Tenase}
-\date{11/11/2011}
 \maketitle
-\tableofcontents
 
-\section{Preamble}
-The SCRACH is without doubt the most important law on the manners of humour
-that has been passed in the last thousand years. The first reading took place
-on 11/11/1111 in the Supreme Manic Fun Congress, but the law was rejected by
-the Vizier of Fun. Only after the ludicrous, Manic Fun monarchy was
-transformed into a representative, witty monarchy by W. Itzbold, on 9/9/1999
-was the way finally clear for this law.
+\section{A constant fit}
+Suppose a sensor returns readings $x_1,\ldots,x_n$ with $n\geq 1$.
+If we keep just one number $c$, its mean squared error is
+\begin{equation}
+  L(c)=\frac{1}{n}\sum_{i=1}^n (x_i-c)^2 .
+  \label{eq:loss}
+\end{equation}
+How much does the error increase when we shift the fitted value?
 
-\section{Analysis}
+\begin{theorem}[Excess squared error]\label{thm:shift}
+Let $\bar{x}=n^{-1}\sum_{i=1}^n x_i$. For every real $c$,
+$L(c)-L(\bar{x})=(c-\bar{x})^2$.
+\end{theorem}
 
-\begin{addmargin}[0pt]{.333\textwidth}
-  \makenote[paragraphs]{%
-    \protect\begin{contract}
-      \protect\Clause[title={No Joke without an Audience}]
-      A joke can only be funny if is has an audience.
-    \protect\end{contract}
-  }
-  This is one of the most central statements of the law. It is so fundamental
-  that it is quite appropriate to bow to the wisdom of the authors.
+\begin{proof}
+Write $d=c-\bar{x}$ and expand the square in \eqref{eq:loss}:
+\begin{align*}
+  L(c) &= \frac{1}{n}\sum_{i=1}^n \bigl((x_i-\bar{x})-d\bigr)^2\\
+       &= L(\bar{x})-\frac{2d}{n}\sum_{i=1}^n(x_i-\bar{x})+d^2 .
+\end{align*}
+The centered readings sum to zero, so only $d^2$ remains after subtracting
+$L(\bar{x})$.
+\end{proof}
 
-  \syncwithnotecolumn[paragraphs]\bigskip
-  \makenote[paragraphs]{%
-    \protect\begin{contract}
-      \protect\Clause[title={Humor of a Culture}]
-      \setcounter{par}{0}The humour of a joke can be determined by the
-      cultural environment in which it is told.
-
-      The humour of a joke can be determined by the cultural environment in
-      which it acts.
-    \protect\end{contract}
-  }
-  The cultural component of a joke is, in fact, not negligible. Although the
-  political correctness of using the cultural environment can easily be 
-  disputed, nonetheless the accuracy of such comedy in the appropriate
-  environment is striking. On the other hand, a supposed joke in the wrong
-  cultural environment can also be a real danger for the joke teller.
-\end{addmargin}
+\section{A numerical check}
+For readings $8,10,12$, the fitted value is $10$ and $L(10)=8/3$.
+Theorem~\ref{thm:shift} predicts $L(11)=11/3$, an increase of exactly one.
 
 \end{document}
-
-%%% Local Variables: 
-%%% mode: latex
-%%% TeX-master: t
-%%% coding: utf-8
-%%% ispell-local-dictionary: "en_GB"
-%%% eval: (flyspell-mode 1)
-%%% End:

@@ -1,0 +1,5 @@
+from: markdown
+input-files: [document.md]
+standalone: true
+pdf-engine: xelatex
+output-file: .build/document.pdf

@@ -1,7 +1,7 @@
 # Academic conference talk
 
-Edit the frames and sections in `main.tex`. The presentation mode block selects the Warsaw theme and overlay style. Run `latexmk -pdf -outdir=.build main.tex` from this directory to write `.build/main.pdf`. In PowerShell, quote `'-outdir=.build'`.
+Edit the title block and the two content frames in `main.tex`. The model frame introduces a sensor measurement and an equation. The result frame aligns the derivation and reveals three interpretations in sequence. Copy a `frame` for a new slide. Use `<2->` to reveal a bullet on the second overlay. The preamble selects the upstream Warsaw theme and Latin Modern fonts.
 
-The upstream solution template includes its author’s permissions. See also `gpl-2.0.txt`.
+From the workspace root run `latexmk -pdf "-outdir=.build" main.tex`. Open `.build/main.pdf` and advance through the result frame to check the overlay sequence.
 
-Upstream source and revision — https://github.com/josephwright/beamer/blob/v3.76/doc/solutions/conference-talks/conference-ornate-20min.en.tex (Till Tantau) (Beamer 3.76). Redistribution terms — GPL-2.0 with the additional permission in main.tex.
+Adapted from Till Tantau’s Beamer 3.76 conference talk. See the permission notice in `main.tex` and `gpl-2.0.txt`. [Upstream talk](https://github.com/josephwright/beamer/blob/v3.76/doc/solutions/conference-talks/conference-ornate-20min.en.tex)

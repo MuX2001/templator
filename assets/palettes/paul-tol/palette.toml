@@ -1,0 +1,15 @@
+# Applicable workflows: Matplotlib
+schema_version = 1
+id = "paul-tol"
+name = "Paul Tol bright"
+source = "Paul Tol, https://sronpersonalpages.nl/~pault/"
+version = "Bright qualitative scheme, Fig. 1 (2026-08-16)"
+license = "Published RGB coordinates, attributed to Paul Tol."
+appearance = "light"
+limitations = "Use labels and distinct markers for monochrome printing. Pale lines lose contrast on white."
+
+[tokens]
+categorical = ["#4477AA", "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377", "#BBBBBB"]
+
+[assets]
+"files/source.txt" = "design/paul-tol-source.txt"

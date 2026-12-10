@@ -1,57 +1,27 @@
 ---
-title: "Example PDF"
-author: [Author]
-date: "2017-02-20"
-subject: "Markdown"
-keywords: [Markdown, Example]
-lang: "en"
-...
+title: "Choosing a constant calibration value"
+author: "Measurement group"
+lang: en
+---
 
-# Vinaque sanguine metuenti cuiquam Alcyone fixus
+# Calibration loss
 
-## Aesculeae domus vincemur et Veneris adsuetus lapsum
-
-Lorem markdownum Letoia, et alios: figurae flectentem annis aliquid Peneosque ab
-esse, obstat gravitate. Obscura atque coniuge, per de coniunx, sibi **medias
-commentaque virgine** anima tamen comitemque petis, sed. In Amphion vestros
-hamos ire arceor mandere spicula, in licet aliquando.
-
-```java
-public class Example implements LoremIpsum {
-	public static void main(String[] args) {
-		if(args.length < 2) {
-			System.out.println("Lorem ipsum dolor sit amet");
-		}
-	} // Obscura atque coniuge, per de coniunx
-}
-```
-
-Porrigitur et Pallas nuper longusque cratere habuisse sepulcro pectore fertur.
-Laudat ille auditi; vertitur iura tum nepotis causa; motus. Diva virtus! Acrota
-destruitis vos iubet quo et classis excessere Scyrumve spiro subitusque mente
-Pirithoi abstulit, lapides.
-
-## Lydia caelo recenti haerebat lacerum ratae at
-
-Te concepit pollice fugit vias alumno **oras** quam potest
-[rursus](http://example.com#rursus) optat. Non evadere orbem equorum, spatiis,
-vel pede inter si.
-
-1. De neque iura aquis
-2. Frangitur gaudia mihi eo umor terrae quos
-3. Recens diffudit ille tantum
+A logger stores one voltage estimate for three readings of 8, 10, and 12 mV.
+For a candidate value $c$ in millivolts, the mean squared error is
 
 $$
-    p_{ij}(t) = \frac{\ell_j(t) - \ell_i(t)}{\sum_{k \in N_i(t)}^{} \ell_k(t) - \ell_i(t)}
+L(c) = \frac{(8-c)^2 + (10-c)^2 + (12-c)^2}{3}.
 $$
 
-Tamen condeturque saxa Pallorque num et ferarum promittis inveni lilia iuvencae
-adessent arbor. Florente perque at condeturque saxa et ferarum promittis tendebat. Armos nisi obortas refugit me.
+| Estimate (mV) | Residuals (mV) | Mean squared error (mV²) |
+|--------------:|:---------------|-------------------------:|
+|            10 | −2, 0, 2       |                     2.67 |
+|            11 | −3, −1, 1      |                     3.67 |
 
-> Et nepotes poterat, se qui. Euntem ego pater desuetaque aethera Maeandri, et
-[Dardanio geminaque](http://example.com#Dardanio_geminaque) cernit. Lassaque poenas
-nec, manifesta $\pi r^2$ mirantia captivarum prohibebant scelerato gradus unusque
-dura.
+Table: Errors at the sample mean and one millivolt above it.
 
-- Permulcens flebile simul
-- Iura tum nepotis causa motus diva virtus Acrota. Tamen condeturque saxa Pallorque num et ferarum promittis inveni lilia iuvencae adessent arbor. Florente perque at ire arcum.
+![Error across candidate estimates. The dot marks the sample mean.](assets/loss.png){width=65%}
+
+The symmetric curve shows that moving either way from 10 mV adds the
+same penalty. A one-millivolt shift adds 1 mV² to the loss. The remaining
+8/3 mV² at the minimum comes from variation among the readings.

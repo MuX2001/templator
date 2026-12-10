@@ -1,0 +1,15 @@
+# Applicable workflows: Matplotlib
+schema_version = 1
+id = "tableau-10"
+name = "Tableau 10"
+source = "Tableau via https://github.com/d3/d3-scale-chromatic/blob/v3.1.0/src/categorical/Tableau10.js"
+version = "d3-scale-chromatic v3.1.0"
+license = "ISC, see accompanying D3 notice."
+appearance = "light"
+limitations = "Use labels and distinct markers for monochrome printing. Pale lines lose contrast on white."
+
+[tokens]
+categorical = ["#4E79A7", "#F28E2C", "#E15759", "#76B7B2", "#59A14F", "#EDC949", "#AF7AA1", "#FF9DA7", "#9C755F", "#BAB0AB"]
+
+[assets]
+"files/source.txt" = "design/tableau-10-source.txt"
