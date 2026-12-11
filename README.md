@@ -34,7 +34,9 @@ Open a terminal in the folder where you keep your projects and start the wizard.
 templator new
 ```
 
-For a first paper, choose **New directory**, enter `my-paper`, select **documents** → **Robotics and control conference paper**, then select **Upstream design**. Use ↑ and ↓ to move and Enter to select. In a terminal with `NO_COLOR=1`, the wizard accepts numbered choices.
+For a first paper, choose **documents** → **Robotics and control conference paper**. Its fixed **Upstream design** is selected automatically. Choose **New directory**, enter `my-paper`, then check the full destination and select **Create project**.
+
+Use ↑ and ↓ to browse, Enter to select, Shift+Tab to go back, and Ctrl+C to cancel. The highlighted starter’s preview lists its outputs and required tools. With `NO_COLOR=1` or `TERM=dumb`, enter numbered choices and use `:back` or `:quit` at a prompt.
 
 To create the same project in a script, supply all three flags. Pick a fresh directory for each run.
 

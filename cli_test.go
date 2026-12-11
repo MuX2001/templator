@@ -252,6 +252,9 @@ func TestWizardParity(t *testing.T) {
 		groups[tpl.Category] = append(groups[tpl.Category], id)
 	}
 	for ci, category := range slices.Sorted(maps.Keys(groups)) {
+		slices.SortStableFunc(groups[category], func(a, b string) int {
+			return strings.Compare(c.Templates[a].Name, c.Templates[b].Name)
+		})
 		for ti, id := range groups[category] {
 			for pi, palette := range c.Templates[id].Palettes {
 				t.Run(id+"/"+palette, func(t *testing.T) {
@@ -266,7 +269,11 @@ func checkWizardSelection(t *testing.T, c *catalog.Catalog, id, palette string, 
 	t.Helper()
 	root := t.TempDir()
 	dst := filepath.Join(root, "wizard")
-	answers := fmt.Sprintf("3\n%s\n%d\n%d\n%d\n", dst, categoryChoice, templateChoice, paletteChoice)
+	answers := fmt.Sprintf("%d\n%d\n", categoryChoice, templateChoice)
+	if len(c.Templates[id].Palettes) > 1 {
+		answers += fmt.Sprintf("%d\n", paletteChoice)
+	}
+	answers += "3\n" + dst + "\n1\n"
 	explicit := []string{"new", "--dir", dst, "--palette", palette, "--template", id}
 	parsed, err := parse(explicit, io.Discard)
 	if err != nil {
@@ -337,15 +344,14 @@ func TestLocalWizard(t *testing.T) {
 			t.Setenv("TERM", "xterm-256color")
 			t.Setenv(tc.env, tc.value)
 			dir := fmt.Sprintf("new-%d", i)
-			// Choose a new directory, correct an occupied name, choose
-			// documents then Fixture, and submit a palette.
-			answers := "2\n" + blocker + "\n" + dir + "\n1\n1\n" + tc.answer + "\n"
+			// Choose documents, Fixture, and a palette, then correct an occupied name.
+			answers := "1\n4\n" + tc.answer + "\n2\n" + blocker + "\n" + dir + "\n1\n"
 			var out bytes.Buffer
 			cli := console{strings.NewReader(answers), &out, true, true, doctor.Check}
 			if err := cli.run(tc.args); err != nil {
 				t.Fatal(err)
 			}
-			for _, want := range []string{"expected destination directory", "Fixture (fixture)", "An offline test workspace", "Requires unavailable-test-tool", "Palette: " + tc.palette} {
+			for _, want := range []string{"expected destination directory", "4. Fixture", "An offline test workspace", "Requires unavailable-test-tool", "Palette: " + tc.palette} {
 				if !strings.Contains(out.String(), want) {
 					t.Fatalf("missing %q in %s", want, out.String())
 				}
@@ -376,10 +382,10 @@ func TestWizardCancellationAndCreationCollision(t *testing.T) {
 	}
 	before := snapshot(t, dir)
 	for _, mode := range []string{"cancel", "wizard collision", "explicit collision"} {
-		in := "3\n" + dir + "\n1\n1\n"
+		in := "1\n6\n3\n" + dir + "\n"
 		var args []string
 		if mode == "wizard collision" {
-			in += "\n"
+			in += "1\n"
 		}
 		if mode == "explicit collision" {
 			args = []string{"new", "--template", "latex-math-note", "--palette", "native", "--dir", dir}
@@ -388,7 +394,7 @@ func TestWizardCancellationAndCreationCollision(t *testing.T) {
 		cli := console{strings.NewReader(in), &out, true, true, doctor.Check}
 		err := cli.run(args)
 		if mode == "cancel" {
-			if !errors.Is(err, io.EOF) || strings.Contains(out.String(), "Destination:") {
+			if !errors.Is(err, io.EOF) || !strings.Contains(out.String(), "Create project") || strings.Contains(out.String(), "Warning:") {
 				t.Fatal(mode, err, out.String())
 			}
 		} else if err == nil || !strings.Contains(err.Error(), "collision") || !strings.Contains(out.String(), "Warning: Missing") {
@@ -397,6 +403,27 @@ func TestWizardCancellationAndCreationCollision(t *testing.T) {
 		if strings.Contains(out.String(), "Entry:") || strings.Contains(out.String(), "latexmk -pdf") || !maps.Equal(before, snapshot(t, dir)) {
 			t.Fatal("unexpected success or write")
 		}
+	}
+}
+
+func TestNumberedReviewRequiresConfirmation(t *testing.T) {
+	t.Setenv("NO_COLOR", "1")
+	t.Chdir(t.TempDir())
+	var out bytes.Buffer
+	// Return from the conference starter's location page and choose journal.
+	answers := "1\n4\n:back\n5\n2\npaper\n\n:quit\n"
+	cli := console{in: strings.NewReader(answers), out: &out, stdinTTY: true, stdoutTTY: true}
+	cli.check = func(catalog.Requirement, string) doctor.Result {
+		t.Fatal("probe before confirmation")
+		return doctor.Result{}
+	}
+	err := cli.run(nil)
+	if err == nil || !strings.Contains(out.String(), "Starter: IEEE journal paper (latex-journal-paper)") ||
+		!strings.Contains(out.String(), "Enter a number from 1 to 2") {
+		t.Fatal(err, out.String())
+	}
+	if _, err := os.Stat("paper"); !os.IsNotExist(err) {
+		t.Fatal("cancelled destination", err)
 	}
 }
 

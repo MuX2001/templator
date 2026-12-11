@@ -120,36 +120,15 @@ Running either of the following commands launches the interactive TUI:
 
 `templator new`
 
-The wizard contains three stages.
+The full-screen wizard collects three choices and ends with a review. Each page centers the picker horizontally and vertically in the available terminal space and keeps menu labels left-aligned.
 
-**Stage 1 — Project location**
+1. **Starter.** Choose a catalog category and browse its starters by display name. Highlighting a starter shows its description, backend, outputs, and required tools. The preview appears beside the list in wide terminals and below it in narrow terminals.
+2. **Color scheme.** Choose from the starter’s compatible palettes, with swatches drawn from their predefined tokens. A single compatible palette is selected automatically. Starters governed by official formatting requirements use their fixed native design.
+3. **Project location.** Use the current directory, name a new directory, or supply a relative or absolute path.
 
-- Initialize inside the current directory.
-- Create a new directory.
-- Specify an absolute or relative destination path.
+Review the resolved destination, starter, and palette together. Users can go back or change the starter and retain compatible choices. Selecting **Create project** returns to the ordinary terminal, runs the shared read-only environment checks, generates the workspace, and prints the entry file and native build commands. Cancelling before confirmation leaves the destination untouched.
 
-**Stage 2 — Workflow and template selection**
-
-Select a workflow category, then select a concrete template within that category.
-
-Display the template name, description, underlying tools, available outputs, and external requirements.
-
-**Stage 3 — Color scheme**
-
-Display only color schemes compatible with the selected template.
-
-Where terminal capabilities permit, show color swatches using the actual predefined palette.
-
-Templates governed by official formatting requirements must provide a fixed native design option instead of arbitrary document recoloring.
-
-After selection:
-
-1. Display the resolved project path, template, and design scheme.
-2. Perform read-only environment checks.
-3. Display any missing dependencies as warnings.
-4. Generate the workspace.
-5. Display the entry file and native build commands.
-6. Exit.
+Both input and output must be terminals. The numbered text wizard supports the same choices, review, and cancellation when color is unavailable, `NO_COLOR` is nonempty, or `TERM=dumb`.
 
 Environment warnings must not prevent workspace generation.
 

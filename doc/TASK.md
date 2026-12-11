@@ -40,6 +40,27 @@
 - [x] Complete the remaining academic, presentation, Pandoc, and figure starters. Validate the curated palettes, Slidev layouts and overflow inspection, plotting presets, and Pandoc reference documents in their native outputs.
 - [x] Record native review results for each new or changed starter, verify CLI and wizard parity, run the Go tests, and build all five targets.
 
-## Later milestones
+## Full-screen wizard prototype
 
-- [ ] **Distribution.** Package the verified catalog into standalone executables for the Windows, Linux, and macOS architectures in SPEC §4.1. Include installation instructions, version information, catalog documentation, and third-party notices.
+**Complete.** Both `templator` and `templator new` open the starter-first picker. [Interactive flow](SPEC.md#42-interactive-mode) · [First-project walkthrough](../README.md#create-your-first-project)
+
+- [x] Browse starters by category and display name. Show the highlighted starter’s description, outputs, and required tools beside the list in wide terminals and below it in narrow ones.
+- [x] Show compatible palettes with names and swatches. Select a sole palette automatically and retain compatible selections when the user changes starters.
+- [x] Support the existing destination choices. Show the resolved path, starter, and palette together before **Create project**. On success, return to the shell with the entry file and native build commands.
+- [x] Exercise keyboard navigation, live resizing, cancellation, collisions, the numbered fallback, and generated-file parity with explicit flags.
+
+### Verification
+
+- A live tmux session showed equal margins around the category and starter panels at 140 × 40. Resizing to 52 × 18 and back to 128 × 32 recentered the picker and kept the review actions visible.
+- On Windows ConPTY, the compiled `.exe` opened the picker, accepted a journal-paper selection across a resize, and printed the entry file and build command after confirmation.
+- On Ubuntu 24.04 under WSL2, a tmux terminal resized from 112 × 26 to 52 × 16 while an IEEE conference paper was highlighted. The preview moved below the list. Switching to the journal starter retained the new directory name. Ctrl+C at review returned to the shell with the directory still absent.
+- The full-screen picker, the `NO_COLOR=1` numbered wizard, and explicit flags produced identical journal workspaces with native tools absent from PATH. Repeating creation into the occupied directory reported a collision and preserved the file tree.
+- With Go 1.27.4 on Windows, `go test -count=1 ./...`, `go vet ./...`, and the native build passed. The Go suite compared all 32 compatible selections by path and bytes. CGO-disabled builds passed for Windows amd64, Linux amd64/arm64, and macOS amd64/arm64. [CLI parity tests](../cli_test.go) · [Picker tests](../internal/wizard/wizard_test.go)
+
+**Optional user trial (pending).** Ask someone to choose an IEEE conference paper, switch to the IEEE journal format, and identify the destination before creating it. Observe whether they can find their way back and predict where the files will go.
+
+## Milestone 5 — Distribution (planned)
+
+- [ ] Build versioned standalone executables for the Windows, Linux, and macOS architectures in SPEC §4.1. Embed the verified catalog and include catalog documentation and third-party notices with the release.
+- [ ] Publish the prebuilt binaries on GitHub Releases so users can run Templator without installing Go.
+- [ ] Make downloading and running the release binary the first path in the project README. Keep source-build instructions in the development guide.
